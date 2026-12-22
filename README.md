@@ -34,6 +34,10 @@ python src/phase3_train.py   # ~20 min on M3 MPS; writes models/metrics.json
 python src/phase3_infer.py --resume-id RES000195 --topk 10
 # skip cross-encoder:
 python src/phase3_infer.py --resume-id RES000195 --topk 10 --no-ce
+
+# 5. Local UI — upload your own PDF/text (this MacBook only)
+streamlit run app.py --server.address 127.0.0.1 --server.port 8501
+# open http://127.0.0.1:8501
 ```
 
 First train downloads `sentence-transformers/all-MiniLM-L6-v2` and `cross-encoder/ms-marco-MiniLM-L-6-v2` from Hugging Face.

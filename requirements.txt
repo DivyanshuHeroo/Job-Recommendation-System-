@@ -19,3 +19,4 @@ sentence-transformers
 faiss-cpu
 flashtext
 joblib
+streamlit
