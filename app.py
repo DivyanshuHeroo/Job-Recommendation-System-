@@ -33,6 +33,8 @@ def engine():
     return get_recommender()
 
 
+engine()
+
 with st.sidebar:
     st.subheader("Ranking")
     topk = st.slider("How many jobs", min_value=5, max_value=30, value=10, step=5)
