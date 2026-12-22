@@ -1,0 +1,58 @@
+# Virtualenv and Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.python-version
+
+# Credentials — never commit
+.env
+.env.*
+kaggle.json
+.kaggle/
+*.pem
+*.key
+credentials*
+secrets*
+*.token
+
+# Large / raw data dumps (rebuild locally; do not push PII-bearing CVs)
+# Ignore contents of data/raw/ but keep the directory via .gitkeep
+# (a trailing slash on data/raw/ would also ignore the gitkeep).
+data/raw/*
+!data/raw/.gitkeep
+data/interim/
+data/processed/*.csv
+data/processed/*.parquet
+data/processed/**/*.csv
+data/processed/**/*.parquet
+data/processed/**/*.json
+data/external/
+data/dataset_documentation/*.json
+data/dataset_documentation/download_log.txt
+data/dataset_documentation/duplicate_decisions.csv
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/processed/phase2/.gitkeep
+!data/processed/phase3/.gitkeep
+
+# Model weights and indexes over GitHub's practical size (rebuild with src/phase3_train.py)
+models/bm25_index/
+models/faiss_jobs.index
+models/job_embeddings.npy
+models/resume_embeddings.npy
+models/sbert_minilm/
+models/cross_encoder_minilm/
+models/*.bin
+models/*.safetensors
+
+# Hugging Face / caches
+.cache/
+*.bin
+huggingface/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

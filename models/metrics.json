@@ -1,0 +1,113 @@
+{
+  "generated_at": "2026-12-22 16:54 UTC+05:30",
+  "hardware": {
+    "machine": "Apple M3, 16 GB RAM, 8 cores",
+    "disk_free_at_train_note": "~22 GB free; MiniLM + CE only, no large LLMs",
+    "jobs_in_index": 47999,
+    "subsampled": false,
+    "max_jobs_for_dense": 47999
+  },
+  "data": {
+    "jobs": 47999,
+    "resumes": 5000,
+    "splits": {
+      "train_real": 1800,
+      "val_real": 600,
+      "test_real": 600,
+      "eval_synthetic": 2000,
+      "n_real": 3000,
+      "n_synthetic": 2000,
+      "seed": 42,
+      "note": "Synthetic CVs are never used to fit TF-IDF, BM25, or fusion weights."
+    }
+  },
+  "models": {
+    "tfidf": "sklearn TfidfVectorizer unigrams+bigrams, max_features=80k, fit on jobs only",
+    "bm25": "bm25s, English stopwords, indexed on jobs",
+    "dense": "sentence-transformers/all-MiniLM-L6-v2",
+    "faiss": "IndexFlatIP on L2-normalized MiniLM embeddings",
+    "fusion": "LogisticRegression on min-max tfidf/bm25/dense + skill Jaccard + experience compatibility; fit on real train resumes only",
+    "cross_encoder": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+  },
+  "relevance": "weak label = exact casefold job_title == resume.job_titles",
+  "val_real_fusion": {
+    "n_queries": 600,
+    "n_queries_with_relevant": 442,
+    "mrr": 0.37192546152616623,
+    "recall@5": 0.020232005578322117,
+    "ndcg@5": 0.2102577121488802,
+    "recall@10": 0.03724204342396048,
+    "ndcg@10": 0.20627208043353792,
+    "recall@20": 0.06263314620066995,
+    "ndcg@20": 0.19702103212269725,
+    "recall@50": 0.12536053069340558,
+    "ndcg@50": 0.19718772288258568
+  },
+  "test_real_fusion": {
+    "n_queries": 600,
+    "n_queries_with_relevant": 444,
+    "recall@5": 0.020985704756890784,
+    "ndcg@5": 0.21726242797819428,
+    "recall@10": 0.03746736289356977,
+    "ndcg@10": 0.20596781236087788,
+    "recall@20": 0.06888437956162163,
+    "ndcg@20": 0.1996122712594794,
+    "recall@50": 0.12859380930954795,
+    "ndcg@50": 0.19998132374800795,
+    "mrr": 0.36349867671892194
+  },
+  "test_real_fusion_ce": {
+    "n_queries": 600,
+    "n_queries_with_relevant": 444,
+    "recall@5": 0.033918953556496316,
+    "ndcg@5": 0.2850062851512718,
+    "recall@10": 0.05240036463763257,
+    "ndcg@10": 0.25845844610766283,
+    "recall@20": 0.06888437956162163,
+    "ndcg@20": 0.22268294322342855,
+    "recall@50": 0.12859380930954795,
+    "ndcg@50": 0.21656343652787824,
+    "mrr": 0.4537028402783487
+  },
+  "test_real_dense_only": {
+    "n_queries": 600,
+    "n_queries_with_relevant": 444,
+    "recall@5": 0.027197190153276502,
+    "ndcg@5": 0.20937459730458735,
+    "recall@10": 0.04125897505038893,
+    "ndcg@10": 0.20496110168370205,
+    "recall@20": 0.06698568976280471,
+    "ndcg@20": 0.20003687901094613,
+    "recall@50": 0.12071349076498489,
+    "ndcg@50": 0.1958967213256462,
+    "mrr": 0.3524815884288033
+  },
+  "eval_synthetic_fusion_400": {
+    "n_queries": 400,
+    "n_queries_with_relevant": 400,
+    "mrr": 0.9071339285714285,
+    "recall@5": 0.19240864328920565,
+    "ndcg@5": 0.8260227532631383,
+    "recall@10": 0.34732077695849706,
+    "ndcg@10": 0.769367940977909,
+    "recall@20": 0.4671665302688586,
+    "ndcg@20": 0.6887460207055162,
+    "recall@50": 0.5220137076761223,
+    "ndcg@50": 0.627977725652849
+  },
+  "eval_synthetic_fusion_ce_400": {
+    "n_queries": 400,
+    "n_queries_with_relevant": 400,
+    "mrr": 0.9735416666666667,
+    "recall@5": 0.19932994962841571,
+    "ndcg@5": 0.8844103736383628,
+    "recall@10": 0.36053204305908865,
+    "ndcg@10": 0.8142441566684403,
+    "recall@20": 0.4671665302688586,
+    "ndcg@20": 0.7070593126917422,
+    "recall@50": 0.5220137076761223,
+    "ndcg@50": 0.6407080828116933
+  },
+  "fusion_positive_rate_train": 0.06744153774745072,
+  "fusion_train_pairs": 417962
+}

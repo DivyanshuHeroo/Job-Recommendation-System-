@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-22 16:33 UTC+05:30",
+  "do_not_merge_similar_but_distinct_names": true,
+  "alias_source": "only taxonomy alternative_names plus normalized_skill_name",
+  "normalization_steps": [
+    "unicode NFKC",
+    "casefold",
+    "collapse whitespace",
+    "strip leading/trailing punctuation except + # . -"
+  ],
+  "matching": "flashtext longest-match, word-boundary",
+  "min_alias_len": 3,
+  "short_whitelist_len_le_2": [
+    "c",
+    "c#",
+    "go",
+    "r"
+  ],
+  "dropped_short_noisy": [
+    "j",
+    "xv"
+  ],
+  "structured_fields_unioned": true,
+  "note": "Python and Python (programming) stay distinct if both exist in the taxonomy.",
+  "lexicon": {
+    "taxonomy_rows": 22885,
+    "aliases_added": 108407,
+    "skipped_short": 23,
+    "skipped_conflicting_alias_kept_first": 918,
+    "unique_canonical_in_lexicon": 22741
+  }
+}
